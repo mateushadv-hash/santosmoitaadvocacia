@@ -168,11 +168,4 @@
   var h = location.hash.match(/^#triagem(?:-([a-z]+))?$/);
   if (h) abrir(h[1] && D.areas[h[1]] ? h[1] : null);
 
-  // animação discreta de entrada
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("visivel"); io.unobserve(x.target); } }); }, { threshold: .12 });
-    var alvos = $$(".bloco-area, .card-tema, .passos li, .principios div");
-    alvos.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) return; el.classList.add("revelar"); io.observe(el); });
-    setTimeout(function () { alvos.forEach(function (el) { el.classList.add("visivel"); }); }, 2500);
-  }
 })();
