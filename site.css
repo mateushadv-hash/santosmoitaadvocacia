@@ -47,7 +47,7 @@ p { margin: 0 0 1em; }
 .marca { gap: 12px; }
 .marca-mono { display: block; width: 46px; aspect-ratio: 253 / 197; background: var(--folha); background-size: 220% 100%; -webkit-mask: var(--mono) center / contain no-repeat; mask: var(--mono) center / contain no-repeat; flex: none; }
 .marca-txt { display: grid; padding-left: 12px; border-left: 1px solid rgba(197,165,104,.55); line-height: 1; }
-.marca-txt b { font: 600 19px/1 var(--gravura); letter-spacing: .06em; color: var(--marfim); }
+.marca-txt b { font: 600 19px/1.15 var(--gravura); letter-spacing: .06em; background: var(--folha); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .marca-txt small { margin-top: 5px; font: 500 7.6px/1 var(--gravura); letter-spacing: .16em; color: var(--ouro); white-space: nowrap; }
 #nav { margin-left: auto; display: flex; gap: 2px; align-items: center; }
 #nav a { color: var(--texto2); text-decoration: none; font-size: 15px; padding: 8px 13px; border-radius: 99px; transition: color .2s; }
@@ -197,7 +197,7 @@ a.card-tema:hover { border-color: var(--ouro); }
 .rodape-grade { display: grid; grid-template-columns: 1.1fr .9fr 1.2fr; gap: 40px; }
 .rodape-marca { display: grid; justify-items: center; width: max-content; gap: 6px; margin-bottom: 4px; }
 .rodape-marca .marca-mono { width: 64px; }
-.rodape-marca b { font: 600 22px/1 var(--gravura); letter-spacing: .06em; color: var(--marfim); }
+.rodape-marca b { font: 600 22px/1.15 var(--gravura); letter-spacing: .06em; background: var(--folha); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .rodape-marca small { font: 500 8.5px/1 var(--gravura); letter-spacing: .16em; color: var(--ouro); }
 .rodape h4 { font: 600 12px/1 var(--texto); letter-spacing: 2px; text-transform: uppercase; color: var(--ouro); margin: 6px 0 18px; }
 .rodape ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; } .rodape ul a { text-decoration: none; color: var(--texto2); } .rodape ul a:hover { color: var(--ouro-claro); }
@@ -333,19 +333,18 @@ a.card-tema:hover { border-color: var(--ouro); }
 
 /* escritório: fotos discretas, sobrepostas e sombreadas entre si */
 .escritorio { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
-.colagem { position: relative; z-index: 0; width: 100%; aspect-ratio: 1 / .62; }
-.colagem figure { position: absolute; top: 8%; width: 30%; aspect-ratio: 2 / 3; margin: 0; overflow: hidden; border-radius: 5px;
-  box-shadow: -18px 0 34px -14px rgba(0,0,0,.85), 0 24px 40px -22px rgba(0,0,0,.9); }
-.colagem img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.78) contrast(.95) brightness(.88); }
+.colagem { position: relative; z-index: 0; width: 100%; aspect-ratio: 1 / .45; }
+.colagem figure { position: absolute; top: 0; width: 30%; aspect-ratio: 2 / 3; margin: 0; overflow: hidden; border-radius: 4px;
+  box-shadow: -22px 0 30px -10px rgba(0,0,0,.75), 0 26px 40px -24px rgba(0,0,0,.9); }
+.colagem img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(.95) brightness(.9); }
 .colagem figure::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(20,21,23,.42), rgba(20,21,23,0) 38%), linear-gradient(180deg, rgba(20,21,23,0) 55%, rgba(20,21,23,.38)); }
-.colagem .c-fachada { left: 0; top: 14%; z-index: 1; }
-.colagem .c-espera { left: 17.5%; top: 4%; z-index: 2; } .colagem .c-espera img { object-position: 46% 50%; }
-.colagem .c-recepcao { left: 35%; top: 0; width: 33%; z-index: 4; }
-.colagem .c-sala { left: 52.5%; top: 6%; z-index: 3; } .colagem .c-sala img { object-position: 60% 50%; }
-.colagem .c-equipe { left: 70%; top: 15%; z-index: 2; } .colagem .c-equipe img { object-position: 50% 62%; }
-.colagem .c-sala, .colagem .c-equipe { box-shadow: 18px 0 34px -14px rgba(0,0,0,.85), 0 24px 40px -22px rgba(0,0,0,.9); }
-.colagem .c-sala::after, .colagem .c-equipe::after { background: linear-gradient(270deg, rgba(20,21,23,.42), rgba(20,21,23,0) 38%), linear-gradient(180deg, rgba(20,21,23,0) 55%, rgba(20,21,23,.38)) !important; }
+  background: linear-gradient(90deg, rgba(18,19,21,.55), rgba(18,19,21,.12) 18%, rgba(18,19,21,0) 34%, rgba(18,19,21,0) 70%, rgba(18,19,21,.28)); }
+.colagem .c-fachada { left: 0; z-index: 1; box-shadow: 0 26px 40px -24px rgba(0,0,0,.9); }
+.colagem .c-fachada::after { background: linear-gradient(90deg, rgba(18,19,21,0) 70%, rgba(18,19,21,.28)); }
+.colagem .c-espera { left: 17.5%; z-index: 2; } .colagem .c-espera img { object-position: 46% 50%; }
+.colagem .c-recepcao { left: 35%; z-index: 3; }
+.colagem .c-sala { left: 52.5%; z-index: 4; } .colagem .c-sala img { object-position: 60% 50%; }
+.colagem .c-equipe { left: 70%; z-index: 5; } .colagem .c-equipe img { object-position: 50% 62%; }
 .escritorio .principios { margin: 26px 0 24px; }
 
 /* prazos (urgência legítima) */
