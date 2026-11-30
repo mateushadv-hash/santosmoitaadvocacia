@@ -68,7 +68,7 @@ p { margin: 0 0 1em; }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--ouro) 50%, transparent); opacity: .6; }
 .hero-grade { display: grid; grid-template-columns: 1.3fr .9fr; gap: 64px; align-items: center; padding-top: clamp(64px, 9vw, 112px); padding-bottom: 48px; }
 .hero-titulo { margin: 0 0 26px; line-height: 1; }
-.hero-titulo .nome { display: block; font: 600 clamp(44px, 6.6vw, 92px)/1 var(--gravura); letter-spacing: .03em;
+.hero-titulo .nome { display: block; white-space: nowrap; font: 600 clamp(32px, 4.9vw, 66px)/1 var(--gravura); letter-spacing: .02em;
   background: var(--folha); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: folha 3.2s cubic-bezier(.2,.7,.2,1) .2s both; filter: drop-shadow(0 2px 18px rgba(197,165,104,.18)); }
 .hero-titulo .sub { display: block; margin-top: 18px; font: italic 400 clamp(21px, 2.35vw, 31px)/1.25 var(--serifa); color: var(--marfim); letter-spacing: .01em; }
@@ -332,20 +332,30 @@ a.card-tema:hover { border-color: var(--ouro); }
 .acolhe { margin: 34px 0 0; font: italic 400 clamp(20px, 2.2vw, 26px)/1.4 var(--serifa); color: var(--ouro-claro); max-width: 760px; }
 
 /* escritório: fotos discretas, sobrepostas e sombreadas entre si */
-.escritorio { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
-.colagem { position: relative; z-index: 0; width: 100%; aspect-ratio: 1 / .45; }
-.colagem figure { position: absolute; top: 0; width: 30%; aspect-ratio: 2 / 3; margin: 0; overflow: hidden; border-radius: 4px;
-  box-shadow: -22px 0 30px -10px rgba(0,0,0,.75), 0 26px 40px -24px rgba(0,0,0,.9); }
-.colagem img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(.95) brightness(.9); }
-.colagem figure::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(18,19,21,.55), rgba(18,19,21,.12) 18%, rgba(18,19,21,0) 34%, rgba(18,19,21,0) 70%, rgba(18,19,21,.28)); }
-.colagem .c-fachada { left: 0; z-index: 1; box-shadow: 0 26px 40px -24px rgba(0,0,0,.9); }
-.colagem .c-fachada::after { background: linear-gradient(90deg, rgba(18,19,21,0) 70%, rgba(18,19,21,.28)); }
-.colagem .c-espera { left: 17.5%; z-index: 2; } .colagem .c-espera img { object-position: 46% 50%; }
-.colagem .c-recepcao { left: 35%; z-index: 3; }
-.colagem .c-sala { left: 52.5%; z-index: 4; } .colagem .c-sala img { object-position: 60% 50%; }
-.colagem .c-equipe { left: 70%; z-index: 5; } .colagem .c-equipe img { object-position: 50% 62%; }
-.escritorio .principios { margin: 26px 0 24px; }
+.escritorio { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
+.galeria { position: relative; z-index: 0; height: clamp(300px, 36vw, 470px); margin: 8px 0 56px; }
+.galeria figure { position: absolute; top: 0; bottom: 0; width: 24%; margin: 0; overflow: hidden; border-radius: 4px;
+  box-shadow: -26px 0 34px -12px rgba(0,0,0,.78), 0 30px 46px -28px rgba(0,0,0,.9); }
+.galeria img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.82) contrast(.96);
+  animation: aproxima 16s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.galeria figure::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(18,19,21,.34);
+  animation: realce 15s ease-in-out infinite; transition: opacity .4s; }
+.galeria figure::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(18,19,21,.6), rgba(18,19,21,.14) 16%, rgba(18,19,21,0) 32%, rgba(18,19,21,0) 72%, rgba(18,19,21,.3)); }
+.galeria figure:hover::before { animation-play-state: paused; opacity: 0; }
+.galeria .g-fachada { left: 0; z-index: 1; box-shadow: 0 30px 46px -28px rgba(0,0,0,.9); }
+.galeria .g-fachada::after { background: linear-gradient(90deg, rgba(18,19,21,0) 72%, rgba(18,19,21,.3)); }
+.galeria .g-espera { left: 19%; z-index: 2; } .galeria .g-espera img { object-position: 46% 50%; animation-delay: -3s; }
+.galeria .g-recepcao { left: 38%; z-index: 3; } .galeria .g-recepcao img { animation-delay: -6s; }
+.galeria .g-sala { left: 57%; z-index: 4; } .galeria .g-sala img { object-position: 60% 50%; animation-delay: -9s; }
+.galeria .g-equipe { left: 76%; z-index: 5; } .galeria .g-equipe img { object-position: 50% 62%; animation-delay: -12s; }
+.galeria .g-espera::before { animation-delay: 3s; } .galeria .g-recepcao::before { animation-delay: 6s; }
+.galeria .g-sala::before { animation-delay: 9s; } .galeria .g-equipe::before { animation-delay: 12s; }
+@keyframes aproxima { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes realce { 0%, 30%, 100% { opacity: 1; } 10%, 18% { opacity: 0; } }
+.escritorio-texto { max-width: 760px; }
+@media (prefers-reduced-motion: reduce) { .galeria img, .galeria figure::before { animation: none; } .galeria figure::before { opacity: .5; } }
+.escritorio .principios { margin: 0 0 24px; }
 
 /* prazos (urgência legítima) */
 .prazos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -376,7 +386,7 @@ a.card-tema:hover { border-color: var(--ouro); }
 @media (max-width: 960px) {
   .credenciais ul { grid-template-columns: 1fr 1fr; row-gap: 24px; } .credenciais li:nth-child(3) { border-left: 0; padding-left: 0; }
   .prazos { grid-template-columns: 1fr; gap: 18px; }
-  .escritorio { grid-template-columns: 1fr; } .colagem { max-width: 560px; }
+  .escritorio { grid-template-columns: 1fr; gap: 28px; }
   .grade-situacoes { columns: 1; }
   .fachada { left: auto; right: 12px; width: 34%; }
 }
@@ -387,4 +397,12 @@ a.card-tema:hover { border-color: var(--ouro); }
   .manifesto blockquote::before { font-size: 100px; top: -18px; }
   .segue-insta { font-size: 14.5px; padding: 12px 16px; }
   .mapa-composicao { padding-bottom: 0; } .fachada { position: static; width: 60%; margin: 18px 0 0; }
+}
+
+@media (max-width: 720px) {
+  .hero-titulo .nome { font-size: 9vw; }
+  .galeria { display: flex; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 18px; margin: 4px 0 36px; scrollbar-width: none; }
+  .galeria::-webkit-scrollbar { display: none; }
+  .galeria figure { position: relative; left: auto !important; flex: 0 0 64%; height: 340px; scroll-snap-align: center; }
+  .galeria figure + figure { margin-left: -14%; }
 }
